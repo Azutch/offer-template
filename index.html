@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ホーム画面に置いたとき、アプリのように全画面で開くための設定 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="オファー文">
+<title>オファー文テンプレ</title>
+
+<style>
+  /* ===== 見た目の設定（色・大きさ・すき間） ===== */
+  body {
+    margin: 0;
+    padding: 16px;
+    font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: #f4f4f6;
+    color: #222;
+  }
+  h1 { font-size: 20px; margin: 4px 0 16px; }
+  h2 {
+    font-size: 18px;
+    margin: 28px 0 10px;
+    padding-left: 8px;
+    border-left: 5px solid #e4572e;
+  }
+  /* 入力欄をまとめる白い箱 */
+  .inputs {
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .inputs label {
+    display: block;
+    font-size: 14px;
+    margin: 10px 0 4px;
+  }
+  .inputs small { color: #888; }
+  .inputs input {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;   /* 16px未満だとiPhoneで勝手に拡大されるので16px */
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+  }
+  /* テンプレ1つ分の白い箱 */
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .card h3 { font-size: 16px; margin: 0 0 8px; }
+  .card pre {
+    white-space: pre-wrap;   /* 長い行を画面の幅で折り返す */
+    font-family: inherit;
+    font-size: 13px;
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 8px;
+    max-height: 220px;       /* 長い文章は箱の中でスクロール */
+    overflow-y: auto;
+    margin: 0 0 8px;
+  }
+  .card button {
+    width: 100%;
+    font-size: 16px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #e4572e;
+    color: #fff;
+  }
+  .card button.done { background: #3a9d5d; }
+</style>
+</head>
+
+<body>
+<h1>オファー文テンプレ</h1>
+
+<!-- ============================== -->
+<!-- 新宿事変                        -->
+<!-- ============================== -->
+<h2>新宿事変</h2>
+<div class="inputs">
+  <label>相手の名前</label>
+  <input id="jihen-name" type="text" placeholder="例：〇〇">
+
+  <label>日程</label>
+  <input id="jihen-date" type="date">
+
+  <label>開場時間 <small>（完成の確認だけで使う）</small></label>
+  <input id="jihen-open" type="time">
+
+  <label>開演時間 <small>（完成の確認だけで使う）</small></label>
+  <input id="jihen-start" type="time">
+
+  <label>貴バンドの出演時間 <small>（完成の確認だけで使う）</small></label>
+  <input id="jihen-play" type="time">
+</div>
+<div id="jihen-cards"></div>
+
+<!-- ============================== -->
+<!-- #けーおんぶ                     -->
+<!-- ============================== -->
+<h2>#けーおんぶ</h2>
+<div class="inputs">
+  <label>相手の名前</label>
+  <input id="keion-name" type="text" placeholder="例：〇〇">
+
+  <label>日程 <small>（深夜になる前の日付）</small></label>
+  <input id="keion-date" type="date">
+
+  <label>演者入り・音出し可能時間</label>
+  <input id="keion-in" type="time" value="23:00">
+
+  <label>OPEN</label>
+  <input id="keion-open" type="time" value="23:45">
+
+  <label>START</label>
+  <input id="keion-start" type="time" value="00:30">
+
+  <label>出演時間の始まり <small>（タイテ公開だけで使う）</small></label>
+  <input id="keion-play-from" type="time">
+
+  <label>出演時間の終わり <small>（タイテ公開だけで使う）</small></label>
+  <input id="keion-play-to" type="time">
+</div>
+<div id="keion-cards"></div>
+
+
+<script>
+// =====================================================
+// テンプレの文章
+// { } で囲んだところに、入力した内容が入ります。
+// 文章を直したいときは、この下の ` ` の中を書き換えます。
+// =====================================================
+
+// ----- 新宿事変で共通の部分 -----
+const JIHEN_SIGN = `--------------------------------------------------
+ライブハウス新宿Motion
+ブッキングマネージャー　我妻
+TEL: 080-7847-8916
+Mail: Motion2452@gmail.com
+--------------------------------------------------`;
+
+const JIHEN_DETAIL = `【概要】
+
+イベント名：
+新宿事変
+
+日程：
+{日程}
+
+会場：
+ライブハウス新宿Motion
+
+演奏時間：
+20分（別途、転換時間として10〜15分を予定しております）
+
+出演費用：
+お一人様 3,000円
+※機材費、入場料、1ドリンク代を含みます。
+
+チケットについて：
+チケットノルマはございません。
+5枚目以降のチケット販売より、ハーフバックを適用させていただきます。
+
+リハーサルについて：
+原則として転換リハーサルとさせていただきます。
+逆リハーサルをご希望の場合は、開催2週間前までに担当までご相談ください。
+
+LEDパネル投影について：
+会場背面のLEDパネルにて、ライブ中の映像演出が可能です。
+ご希望のロゴや画像データがございましたら、開催2週間前までにご提出をお願いいたします。
+
+タイムテーブル：
+現在、開場・開演時間およびタイムテーブルを調整中でございます。
+確定次第、速やかに共有させていただきますので、今しばらくお待ちいただけますと幸いです。`;
+
+const JIHEN_TEMPLATES = [
+  {
+    title: "初オファー",
+    text: `{名前}様
+
+はじめまして。
+ライブハウス新宿Motionにてブッキングマネージャーを務めております、我妻と申します。
+
+この度は、弊社主催のライブイベントへのご出演についてご相談させていただきたく、ご連絡いたしました。
+
+私は普段、学生向けのイベントを中心に、ブッキングイベントの企画・運営を行っております。
+
+今回のイベントは、出演者の皆様が主役となり、横のつながりを広げていただくことを目的に企画いたしました。
+出演料は演者様お一人につき3,000円（機材費・1ドリンク込み）のみで、ノルマやその他の費用は一切ございません。各バンド様・個人の皆様にご負担の少ない形で開催しております。
+また、チケットバックもご用意しております。
+当日は会場に屋台も出店予定です。
+
+さらに、入場料を抑えたり飲み放題を設けたりと、学生のお客様が足を運びやすい形で開催いたします。若手バンドの皆様同士の交流を深めていただくことはもちろん、学生を中心とした新たなお客様をお迎えし、貴バンドの新たなファン獲得の機会としていただければ幸いです。
+
+また、イベント終了後の深夜には、私が主催するDJイベントも別途予定しております。熱量あふれる一夜にしたいと考えておりますので、ぜひ貴バンドの皆様にもステージを盛り上げていただきたく、お声がけさせていただきました。
+
+イベントの詳細は以下の通りです。
+
+${JIHEN_DETAIL}
+
+ご不明な点や詳細についてのご質問がございましたら、いつでもお気軽にお申し付けください。
+ぜひ前向きにご検討いただけますと幸いです。
+
+何卒よろしくお願い申し上げます。
+
+${JIHEN_SIGN}`
+  },
+  {
+    title: "イベント詳細のみ",
+    text: `{名前}様
+
+${JIHEN_DETAIL}
+
+${JIHEN_SIGN}`
+  },
+  {
+    title: "フライヤー・タイムテーブル完成の確認",
+    text: `{名前}様
+
+お世話になっております。
+ライブハウス新宿Motionの我妻です。
+
+先日ご案内いたしました「新宿事変」につきまして、フライヤーおよびタイムテーブルが完成いたしましたので、共有させていただきます。
+
+【概要】
+
+イベント名：
+新宿事変
+
+日程：
+{日程}
+
+開場／開演：
+{開場}／{開演}
+
+貴バンドの出演時間：
+{出演時間}
+
+フライヤー・タイムテーブルの画像を添付いたしますので、内容にお間違いがないかご確認いただけますと幸いです。
+修正点などがございましたら、お手数ですがご連絡くださいませ。
+
+告知の際には、ぜひこちらのフライヤーをご活用ください。
+
+当日はどうぞよろしくお願いいたします。
+
+${JIHEN_SIGN}`
+  }
+];
+
+// ----- #けーおんぶで共通の部分 -----
+const KEION_DETAIL = `【イベント名】
+#けーおんぶ
+
+【選曲レギュレーション】
+ロック100%
+※邦ロック、フェスロックを多めに取り入れてほしいです！
+
+【日時】
+{日時}
+
+(予定)
+{演者入り} 演者入り・音出し可能時間
+{OPEN} OPEN (BARTIME・DJ練習会)
+{START} START
+
+【会場】
+ライブハウス新宿Motion
+(新宿区歌舞伎町2-45-2 Gest32ビル 5F)
+
+【オファー内容】
+DJ
+※BtoBになる場合があります
+
+【機材】
+CDJ-3000 ×2
+DJM-A9 ×1
+
+【ギャランティ】
+ゲストバック1,000円/1名
+最低保証2,000円
+
+【提携イベント】
+
+〇CampusUnion!!
+https://www.instagram.com/campus__union?igsh=MWh4N3RiYXlhY3lxNw%3D%3D&utm_source=qr
+
+〇ボカブキ
+https://x.com/vocabuki?s=21&t=nS-c02Hez4RuJ1yjcs8F5g`;
+
+const KEION_TEMPLATES = [
+  {
+    title: "初オファー",
+    text: `{名前}様
+
+突然のご連絡失礼いたします！
+
+ライブハウス新宿Motionにてブッキングマネージャーを勤めております、我妻(DJ ISSEI)と申します！
+
+{日付短}深夜に、当ライブハウスでロックDJイベントを開催する運びとなり、{名前}様にぜひDJ出演をお願いしたくご連絡差し上げました！
+
+以下イベントの詳細です！
+
+${KEION_DETAIL}
+
+ぜひご検討ください！
+よろしくお願いいたします🙇`
+  },
+  {
+    title: "詳細のみ",
+    text: `{名前}様
+
+${KEION_DETAIL}
+
+よろしくお願いいたします🙇`
+  },
+  {
+    title: "タイテ公開",
+    text: `{名前}様
+
+お世話になっております！
+新宿Motionの我妻(DJ ISSEI)です！
+
+{日付短}深夜の「#けーおんぶ」、タイムテーブルが完成しました！🎉
+
+【日時】
+{日時}
+
+{演者入り} 演者入り・音出し可能時間
+{OPEN} OPEN (BARTIME・DJ練習会)
+{START} START
+
+【{名前}様の出演時間】
+{出演始まり}〜{出演終わり}
+
+タイムテーブルの画像を添付しますので、ご確認お願いします！
+告知にもぜひ使っていただけると嬉しいです！
+
+当日よろしくお願いいたします🙇`
+  }
+];
+
+
+// =====================================================
+// ここから下は「しくみ」の部分
+// =====================================================
+
+const YOUBI = ["日", "月", "火", "水", "木", "金", "土"];
+
+// 入力欄の中身を取り出す。空っぽなら「空っぽのとき用の文字」を返す
+function getValue(id, emptyText) {
+  const v = document.getElementById(id).value;
+  return v === "" ? emptyText : v;
+}
+
+// カレンダーで選んだ日付（"2026-11-09" の形）を、年・月・日・曜日に分ける
+function splitDate(id) {
+  const v = document.getElementById(id).value;
+  if (v === "") return null;
+  const [y, m, d] = v.split("-").map(Number);
+  const w = YOUBI[new Date(y, m - 1, d).getDay()];
+  return { y, m, d, w };
+}
+
+// 文章の中の {名前} などを、入力した内容に入れ替える
+function fill(text, values) {
+  for (const key in values) {
+    text = text.replaceAll("{" + key + "}", values[key]);
+  }
+  return text;
+}
+
+// 新宿事変の入力内容を集める
+function jihenValues() {
+  const dt = splitDate("jihen-date");
+  return {
+    名前: getValue("jihen-name", "⭕️"),
+    日程: dt ? `${dt.y}年${dt.m}月${dt.d}日(${dt.w})` : "【日程】",
+    開場: getValue("jihen-open", "【開場時間】"),
+    開演: getValue("jihen-start", "【開演時間】"),
+    出演時間: getValue("jihen-play", "【出演時間】")
+  };
+}
+
+// #けーおんぶの入力内容を集める
+function keionValues() {
+  const dt = splitDate("keion-date");
+  return {
+    名前: getValue("keion-name", "⭕️"),
+    日付短: dt ? `${dt.m}/${dt.d}` : "⭕️/⭕️",
+    日時: dt ? `${dt.y}/${dt.m}/${dt.d} (${dt.w}/深夜)` : "【日程】",
+    演者入り: getValue("keion-in", "【演者入り】"),
+    OPEN: getValue("keion-open", "【OPEN】"),
+    START: getValue("keion-start", "【START】"),
+    出演始まり: getValue("keion-play-from", "⭕️:⭕️"),
+    出演終わり: getValue("keion-play-to", "⭕️:⭕️")
+  };
+}
+
+// テンプレの箱（タイトル＋文章＋コピーボタン）を画面に並べる
+function makeCards(areaId, templates) {
+  const area = document.getElementById(areaId);
+  templates.forEach((t, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `<h3>${t.title}</h3><pre id="${areaId}-${i}"></pre><button>コピー</button>`;
+    const button = card.querySelector("button");
+    button.addEventListener("click", () => copyText(areaId + "-" + i, button));
+    area.appendChild(card);
+  });
+}
+
+// 入力が変わるたびに、全部の文章を書き直す
+function update() {
+  const jv = jihenValues();
+  JIHEN_TEMPLATES.forEach((t, i) => {
+    document.getElementById("jihen-cards-" + i).textContent = fill(t.text, jv);
+  });
+  const kv = keionValues();
+  KEION_TEMPLATES.forEach((t, i) => {
+    document.getElementById("keion-cards-" + i).textContent = fill(t.text, kv);
+  });
+}
+
+// コピーボタンを押したときの動き
+async function copyText(preId, button) {
+  const text = document.getElementById(preId).textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    // うまくいかなかったときの予備のやり方（古いしくみ）
+    const box = document.createElement("textarea");
+    box.value = text;
+    document.body.appendChild(box);
+    box.select();
+    document.execCommand("copy");
+    box.remove();
+  }
+  button.textContent = "コピーしました";
+  button.classList.add("done");
+  setTimeout(() => {
+    button.textContent = "コピー";
+    button.classList.remove("done");
+  }, 1500);
+}
+
+// ===== ページを開いたときに1回だけ動く =====
+makeCards("jihen-cards", JIHEN_TEMPLATES);
+makeCards("keion-cards", KEION_TEMPLATES);
+document.querySelectorAll("input").forEach(el => el.addEventListener("input", update));
+update();
+</script>
+</body>
+</html>
